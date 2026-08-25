@@ -31,34 +31,23 @@ SSLCZ_VALIDATION_URL = (
     if SSLCZ_IS_SANDBOX else
     "https://securepay.sslcommerz.com/validator/api/validationserverAPI.php"
 )
-# Public base URL the app is reachable at (SSLCommerz redirects the customer's
-# browser back here). For local testing with the sandbox this can stay as-is;
-# for a real deployment set APP_BASE_URL to your live https:// domain.
+
 APP_BASE_URL = os.environ.get("APP_BASE_URL", "http://127.0.0.1:5000")
 
-# BANNER IMAGES: এই list theke প্রতিবার page load-e ekta random ছবি বেছে নেওয়া হবে,
-# তাই banner-e "ek ekbar ek e ta pic" (rotate hoye) দেখাবে। চাইলে এখানে আরো link add/remove kora jabe।
+
 BANNER_IMAGES = [
-    "https://images.unsplash.com/photo-1590123047455-e6a7c209cd57?w=1200&q=80",  # Bangladesh beach cliff
-    "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&q=80",  # tropical beach
-    "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80",  # sea coastline
-    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",  # beach sunset
-    "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80",  # boat on sea
+    "https://images.unsplash.com/photo-1590123047455-e6a7c209cd57?w=1200&q=80",  
+    "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&q=80",  
+    "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80",  
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80",  
+    "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80",  
 ]
 
-# DEFAULT PICTURES: admin ekhane kichu na dile (image URL field khali thakle), ei default
-# pic gula customer-der jonno dekhano hobe — jate hotel room o food menu section kokhono
-# fully blank na thake. Admin chaile form-e own link diye ei default overwrite korte pare.
-# NOTE: picsum.photos-er seed-based URL use kora hocche, karon nirdishto Unsplash photo ID
-# majhe majhe delete/invalid hoye jay (jar fole "Standard" room-er moto broken image dekha
-# diyechilo) — picsum-er seed link permanent-i thake, same seed mane always same chobi.
+
 DEFAULT_ROOM_IMAGE = "https://picsum.photos/seed/tripnest-room-default/1200/800"
 DEFAULT_FOOD_IMAGE = "https://picsum.photos/seed/tripnest-food-default/1200/800"
 
-# ROOM TYPE PICTURES: admin jodi kono hotel room-e nijer chobi na deu (image_url field
-# khali thake), tahole ei dictionary theke oi room_type onujayi ekta distinct default
-# chobi bosano hoy — fole "Standard", "Deluxe", "Suite" etc. sob alada alada dekhabe,
-# sobar jonno ekই generic chobi ar dekhabe na.
+
 ROOM_TYPE_IMAGES = {
     "Standard": "https://picsum.photos/seed/tripnest-room-standard/1200/800",
     "Deluxe": "https://picsum.photos/seed/tripnest-room-deluxe/1200/800",
@@ -107,13 +96,13 @@ def buses_for_destination(buses, destination):
 db = SQLAlchemy()
 
 
-# ==================================================================== MODELS
+
 class User(db.Model):
     __tablename__ = "users"
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
-    role = db.Column(db.String(20), nullable=False)  # customer / staff / admin
+    role = db.Column(db.String(20), nullable=False)  
     email = db.Column(db.String(120))
     mobile = db.Column(db.String(20))
 
@@ -154,8 +143,8 @@ class Staff(db.Model):
     phone = db.Column(db.String(30))
     tour_place = db.Column(db.String(150))
     experience = db.Column(db.Integer, default=0)
-    status = db.Column(db.String(30), default="Available")  # Available / On Tour / On Leave
-    approval_status = db.Column(db.String(20), default="Approved")  # Pending / Approved
+    status = db.Column(db.String(30), default="Available")  
+    approval_status = db.Column(db.String(20), default="Approved")  
 
 
 class HotelRoom(db.Model):
@@ -163,7 +152,7 @@ class HotelRoom(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     hotel_name = db.Column(db.String(150), nullable=False)
     location = db.Column(db.String(150), nullable=False)
-    room_type = db.Column(db.String(80), nullable=False)   # Standard / Deluxe / Suite ...
+    room_type = db.Column(db.String(80), nullable=False)   
     price_per_night = db.Column(db.Float, default=0)
     total_rooms = db.Column(db.Integer, default=0)
     available_rooms = db.Column(db.Integer, default=0)
@@ -175,8 +164,8 @@ class Bus(db.Model):
     __tablename__ = "buses"
     id = db.Column(db.Integer, primary_key=True)
     operator_name = db.Column(db.String(150), nullable=False)
-    route = db.Column(db.String(150))                       # e.g. Dhaka -> Cox's Bazar
-    bus_type = db.Column(db.String(20), default="AC")        # AC / Non-AC
+    route = db.Column(db.String(150))                       
+    bus_type = db.Column(db.String(20), default="AC")       
     price_per_seat = db.Column(db.Float, default=0)
     total_seats = db.Column(db.Integer, default=0)
     available_seats = db.Column(db.Integer, default=0)
@@ -201,18 +190,18 @@ class Booking(db.Model):
     total_price = db.Column(db.Float, default=0)
     num_people = db.Column(db.Integer, default=1)
     booking_date = db.Column(db.String(20))
-    status = db.Column(db.String(20), default="Pending")  # Pending / Confirmed / Cancelled
+    status = db.Column(db.String(20), default="Pending")  
     assigned_staff = db.Column(db.String(120), default="Unassigned")
-    payment_status = db.Column(db.String(20), default="Unpaid")  # Unpaid / Paid
-    tran_id = db.Column(db.String(64))       # SSLCommerz transaction id
-    payment_method = db.Column(db.String(40))  # e.g. bKash, Nagad, VISA, offline...
+    payment_status = db.Column(db.String(20), default="Unpaid")  
+    tran_id = db.Column(db.String(64))       
+    payment_method = db.Column(db.String(40))  
     hotel_room_id = db.Column(db.Integer, db.ForeignKey("hotel_rooms.id"))
     hotel_name = db.Column(db.String(150))
     room_type = db.Column(db.String(80))
     bus_id = db.Column(db.Integer, db.ForeignKey("buses.id"))
     bus_operator = db.Column(db.String(150))
     bus_type = db.Column(db.String(20))
-    seat_numbers = db.Column(db.String(200))   # comma-separated bus seat numbers, e.g. "3,4,7"
+    seat_numbers = db.Column(db.String(200))   
 
 
 class CustomRequest(db.Model):
@@ -223,7 +212,7 @@ class CustomRequest(db.Model):
     destination = db.Column(db.String(150))
     num_people = db.Column(db.Integer, default=1)
     notes = db.Column(db.Text)
-    status = db.Column(db.String(20), default="Pending")  # Pending / Proposed / Accepted
+    status = db.Column(db.String(20), default="Pending")  
     proposed_price = db.Column(db.Float)
     proposed_start_date = db.Column(db.String(20))
     proposed_end_date = db.Column(db.String(20))
@@ -239,12 +228,10 @@ class Review(db.Model):
     comment = db.Column(db.Text)
     created_at = db.Column(db.String(20), default=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%d"))
 
-# ================================================================ FLASK APP
+
 app = Flask(__name__)
 
-# PERMANENT DB FIX: script jekhaneই thakuk (kopi/move hole o), database file always
-# ekই fixed, permanent folder-e thakbe (user-er home directory), tai purono data kokhono
-# hariye jabe na. Folder na thakle auto create kore neya hocche.
+
 basedir = os.path.join(os.path.expanduser("~"), ".tripnest_data")
 os.makedirs(basedir, exist_ok=True)
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{os.path.join(basedir, 'tripnest.db')}"
@@ -265,7 +252,7 @@ app.config["SECRET_KEY"] = _load_secret_key()
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 
-# FIX: Registing the custom filter properly directly on the Jinja environment environment before templates load
+
 def money_filter(val):
     if val is None:
         return "৳0.00"
@@ -273,8 +260,7 @@ def money_filter(val):
 
 app.jinja_env.filters['money'] = money_filter
 
-# প্রতিবার page render হওয়ার সময় BANNER_IMAGES থেকে random একটা ছবি বেছে
-# সব template-e "banner_image" variable হিসেবে পাঠানো হচ্ছে।
+
 @app.context_processor
 def inject_globals():
     """Rotating banner image + live inventory stats for every template."""
@@ -295,7 +281,6 @@ def inject_globals():
         "reserved_pct": reserved_pct,
     }
 
-# ---------------------------------------------------- embedded templates --
 TEMPLATES = {
 'landing.html': '{% extends "base.html" %}\n{% block title %}TripNest Pro{% endblock %}\n{% block body %}\n<div class="hero-3d-wrap">\n  <div class="hero-orb hero-orb-1"></div>\n  <div class="hero-orb hero-orb-2"></div>\n  <div class="hero-float hero-float-1">🏝️</div>\n  <div class="hero-float hero-float-2">✈️</div>\n  <div class="hero-float hero-float-3">🗺️</div>\n  <div class="hero-float hero-float-4">🧳</div>\n\n  <div class="landing-card subtle-card">\n    <div class="logo-mark">Date · Destination · Experience</div>\n      <h1>🌍 TripNest Pro</h1>\n      <div class="tagline">Premium Tour Management — Bangladesh &amp; Beyond</div>\n\n      <div class="hero-stats">\n        <div class="hero-stat"><div class="hero-stat-num">{{ total_tours }}+</div><div class="hero-stat-lbl">Tour Packages</div></div>\n        <div class="hero-stat"><div class="hero-stat-num">{{ total_customers }}+</div><div class="hero-stat-lbl">Happy Travelers</div></div>\n        <div class="hero-stat"><div class="hero-stat-num">{{ total_bookings }}+</div><div class="hero-stat-lbl">Bookings Made</div></div>\n      </div>\n\n      <div class="divider"></div>\n      <div class="stack">\n        <a class="btn btn-coral" href="{{ url_for(\'login\') }}">🔐 Login to Dashboard</a>\n        <a class="btn btn-outline-coral" href="{{ url_for(\'register\') }}">📝 Create New Account</a>\n      </div>\n      {% if not has_admin %}\n        <div class="notice">⚠ No Admin found yet. Register an Admin account.<br>Secret Key: <span class="mono">{{ admin_secret }}</span></div>\n      {% else %}\n        <div class="notice muted">Please login to continue.</div>\n      {% endif %}\n  </div>\n</div>\n\n<div class="splash-screen" id="splashScreen">\n  <div class="splash-icon">🌍</div>\n  <div class="splash-title">TripNest Pro</div>\n  <div class="splash-sub">Premium Tour Management, Digitally</div>\n  <div class="splash-progress-track"><div class="splash-progress-bar"></div></div>\n  <div class="splash-loading-text">Loading your travel experience...</div>\n</div>\n\n<script>\n(function(){\n  var splash = document.getElementById(\'splashScreen\');\n  if (!splash) return;\n  setTimeout(function(){\n    splash.classList.add(\'hide\');\n    setTimeout(function(){ splash.remove(); }, 650);\n  }, 1500);\n})();\n</script>\n{% endblock %}\n',
 '_staff_form.html': '{% set edit = s if s is defined else None %}\n<div class="panel">\n  <div class="panel-title">👤 {{ \'Edit Staff\' if edit else \'Add Staff\' }}</div>\n  <form method="POST" action="{{ url_for(\'save_staff\') }}">\n    <input type="hidden" name="id" value="{{ edit.id if edit else \'\' }}">\n    <div class="field"><label>Full Name</label><input type="text" name="name" value="{{ edit.name if edit else \'\' }}"></div>\n    <div class="field"><label>Phone</label><input type="tel" name="phone" value="{{ edit.phone if edit else \'\' }}"></div>\n    <div class="field"><label>Tour Place</label><input type="text" name="tour_place" value="{{ edit.tour_place if edit else \'\' }}"></div>\n    <div class="field"><label>Experience (years)</label><input type="number" name="experience" value="{{ edit.experience if edit else \'\' }}"></div>\n    <div class="field"><label>Status</label>\n      <select name="status">\n        {% for o in [\'Available\',\'On Tour\',\'On Leave\'] %}\n        <option {{ \'selected\' if edit and edit.status==o }}>{{ o }}</option>\n        {% endfor %}\n      </select>\n    </div>\n    <button class="btn btn-success" type="submit">💾 Save Staff</button>\n  </form>\n</div>\n',
@@ -319,7 +304,7 @@ app.jinja_env.globals["room_image"] = room_image
 app.jinja_env.globals["hotels_for_destination"] = hotels_for_destination
 app.jinja_env.globals["buses_for_destination"] = buses_for_destination
 
-# ==================================================================== CUSTOM DECORATORS / UTILS
+
 def _valid_phone(phone):
     """True for a plausible phone number (at least 10 digits)."""
     if not phone:
@@ -377,7 +362,7 @@ def role_required(role_name):
         return decorated_function
     return decorator
 
-# ==================================================================== ROUTES
+
 @app.route("/")
 def landing():
     has_admin = User.query.filter_by(role="admin").first() is not None
@@ -1134,12 +1119,7 @@ def initiate_payment(booking_id):
     b.tran_id = tran_id
     db.session.commit()
 
-    # Customer's chosen payment channel from the "Pay Now" dropdown, e.g.
-    # "internetbank" (all bank net-banking), "mobilebank" (bKash/Nagad/Rocket),
-    # or a card group like "mastercard,visacard,amexcard". Only allow known,
-    # safe values through — anything unexpected falls back to "" (SSLCommerz's
-    # own full method-selection page), so a bad/unknown value can't break the
-    # gateway call.
+    
     ALLOWED_PAYMENT_CHANNELS = {
         "", "internetbank", "mobilebank", "mastercard,visacard,amexcard",
     }
@@ -1282,7 +1262,9 @@ def accept_proposal(req_id):
     flash("Custom tour booked! Admin will assign staff soon.", "success")
     return redirect(url_for("customer_dashboard", tab="custom"))
 
-# ---------------------------------------------------------------- staff --
+
+
+
 @app.route("/staff")
 @login_required
 @role_required("staff")
@@ -1643,7 +1625,6 @@ def style_css():
     resp.headers["Expires"] = "0"
     return resp
 
-# ==================================================================== RUN
 def _ensure_schema():
     """Lightweight migration so an existing DB automatically picks up any newer
     columns added to the models over time (SQLite can't do this via create_all(),
